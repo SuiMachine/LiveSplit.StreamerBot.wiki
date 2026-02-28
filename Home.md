@@ -6,6 +6,53 @@ U0JBRR+LCAAAAAAABADtXelTG0my/74R+z/oOWLj7UZMees+9pthzGF7mOG2eZ7YqFPS0DpWLYGZjfnf
 ```
 
 This should import the following events:
+
 <img width="896" height="479" alt="StreamerBot_Actions" src="https://github.com/user-attachments/assets/fae8439b-a638-42fa-9908-5235a3bb484c" />
 
 Check out other sections for information on what fields are available.
+
+# Json to StreamerBot argument conversion
+All of the requests are processed in `_MainEvent` action on the side of StreamerBot. A custom C# code that utilizes Json deserializer then reads it and converts them into accessible nodes by utilising `.` for each node leaf. Tables are having `[id]` attached to the end of the name. Fields that utilise `TimeSpan` are having a copy created with a postfix `Seconds` to allow for simple mathematical operations if needed. Examples:
+
+```json
+  "Splits": [
+    {
+      "Name": "Get inside",
+      "PersonalBestSplitGameTime": "00:04:34.3650000",
+      "PersonalBestSplitRealTime": "00:05:05.6508313",
+      "BestSegmentGameTime": "00:04:34.3650000",
+      "BestSegmentRealTime": "00:04:38.5724272"
+    },
+    {
+      "Name": "Piss break",
+      "PersonalBestSplitGameTime": "00:12:44.1750000",
+      "PersonalBestSplitRealTime": "00:13:23.6174236",
+      "BestSegmentGameTime": "00:12:44.1750000",
+      "BestSegmentRealTime": "00:07:26.4278923"
+    }
+  ],
+  "SplitCount": 2,
+```
+
+Results in the following arguments:
+|  Argument                                           |  Data                                  |
+|-----------------------------------------------------|----------------------------------------|
+|  `%LS.Splits[0].Name%`                              |  Get inside                            |
+|  `%LS.Splits[0].PersonalBestSplitGameTimeSeconds%`  |  274,365                               |
+|  `%LS.Splits[0].PersonalBestSplitGameTime%`         |  00:04:34.3650000                      |
+|  `%LS.Splits[0].PersonalBestSplitRealTimeSeconds%`  |  305,6508313                           |
+|  `%LS.Splits[0].PersonalBestSplitRealTime%`         |  00:05:05.6508313                      |
+|  `%LS.Splits[0].BestSegmentGameTimeSeconds%`        |  274,365                               |
+|  `%LS.Splits[0].BestSegmentGameTime%`               |  00:04:34.3650000                      |
+|  `%LS.Splits[0].BestSegmentRealTimeSeconds%`        |  278,5724272                           |
+|  `%LS.Splits[0].BestSegmentRealTime%`               |  00:04:38.5724272                      |
+|  `%LS.Splits[1].Name%`                              |  Piss break                            |
+|  `%LS.Splits[1].PersonalBestSplitGameTimeSeconds%`  |  764,175                               |
+|  `%LS.Splits[1].PersonalBestSplitGameTime%`         |  00:12:44.1750000                      |
+|  `%LS.Splits[1].PersonalBestSplitRealTimeSeconds%`  |  803,6174236                           |
+|  `%LS.Splits[1].PersonalBestSplitRealTime%`         |  00:13:23.6174236                      |
+|  `%LS.Splits[1].BestSegmentGameTimeSeconds%`        |  764,175                               |
+|  `%LS.Splits[1].BestSegmentGameTime%`               |  00:12:44.1750000                      |
+|  `%LS.Splits[1].BestSegmentRealTimeSeconds%`        |  446,4278923                           |
+|  `%LS.Splits[1].BestSegmentRealTime%`               |  00:07:26.4278923                      |
+|  `%LS.SplitCount%`                                  |  2                                     |
