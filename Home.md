@@ -7,3 +7,5 @@ U0JBRR+LCAAAAAAABADtXelTG0my/74R+z/oOWLj7UZMees+9pthzGF7mOG2eZ7YqFPS0DpWLYGZjfnf
 
 This should import the following events:
 <img width="896" height="479" alt="StreamerBot_Actions" src="https://github.com/user-attachments/assets/fae8439b-a638-42fa-9908-5235a3bb484c" />
+
+Check out other sections for information on what fields are available.
