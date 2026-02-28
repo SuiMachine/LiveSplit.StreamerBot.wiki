@@ -1,1 +1,0 @@
-Both `LiveSplit Connected` and `LiveSplit Disconnected` rely on StreamerBot's predefined triggers. They do not provide any unique fields. After a connection is established, LiveSplit should send information about current Splits using `OnSplitsUpdated` event type, which is mapped to execute [Splits Updated](Splits-Updated) action.
