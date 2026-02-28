@@ -1,0 +1,1 @@
+Welcome to the LiveSplit.StreamerBot wiki! This wiki should help you configure the plugin on the side of StreamerBot and provide important information.
