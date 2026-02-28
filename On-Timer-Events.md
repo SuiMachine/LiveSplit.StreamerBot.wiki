@@ -54,6 +54,15 @@ This is run when autosplitter pauses the game timer. Unlike afforementioned even
 }
 ```
 
+|  Argument                       |   Data                                 |
+|---------------------------------|----------------------------------------|
+|  `%LS.CurrentGameTimeSeconds%`  |  64,2598737                            |
+|  `%LS.CurrentGameTime%`         |  00:01:04.2598737                      |
+|  `%LS.CurrentRealTimeSeconds%`  |  65,726566                             |
+|  `%LS.CurrentRealTime%`         |  00:01:05.7265660                      |
+|  `%LS.CurrentLoadTime%`         |  00:00:01.4362966                      |
+|  `%LS.EventType%`               |  OnGameTimePaused                      |
+
 # OnGameTimePaused
 This is run when autosplitter unpauses / resumes the game timer. 
 ```json
