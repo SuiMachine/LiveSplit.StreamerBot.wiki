@@ -122,4 +122,8 @@ Which then gets flattened to following arguments, so they can be processed using
 |  `%LS.Splits[5].BestSegmentRealTime%`               |  00:02:51.4810216                      |
 |  `%LS.SplitCount%`                                  |  6                                     |
 
-Caution: As stated earlier, this action may receive also only fields that changed. Keep that in mind. "Changes only" is subject to change.
+Caution: As stated earlier, this action may receive also only fields that changed. Keep that in mind. **"Changes only" is subject to change** as even though it reduces the amount of data that needs to be processed it adds a lot code complexity that is especially bad with sub-actions.
+
+# Example use case:
+* Change channel game based on splits:
+<img width="561" height="178" alt="obraz" src="https://github.com/user-attachments/assets/19716ac2-5732-4d13-857b-913bf026704f" />
