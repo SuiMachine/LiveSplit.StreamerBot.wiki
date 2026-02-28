@@ -15,6 +15,7 @@ Check out other sections for information on what fields are available.
 All of the requests are processed in `_MainEvent` action on the side of StreamerBot. A custom C# code that utilizes Json deserializer then reads it and converts them into accessible nodes by utilising `.` for each node leaf. Tables are having `[id]` attached to the end of the name. Fields that utilise `TimeSpan` are having a copy created with a postfix `Seconds` to allow for simple mathematical operations if needed. Examples:
 
 ```json
+{
   "Splits": [
     {
       "Name": "Get inside",
@@ -31,7 +32,8 @@ All of the requests are processed in `_MainEvent` action on the side of Streamer
       "BestSegmentRealTime": "00:07:26.4278923"
     }
   ],
-  "SplitCount": 2,
+  "SplitCount": 2
+}
 ```
 
 Results in the following arguments:
