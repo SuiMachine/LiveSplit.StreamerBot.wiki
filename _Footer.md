@@ -1,1 +1,1 @@
-LiveSplit.StreamerBot - a LiveSplit compontent connecting it to StreamerBot
+LiveSplit.StreamerBot - a LiveSplit component connecting it to StreamerBot
