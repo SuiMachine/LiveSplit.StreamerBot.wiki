@@ -54,3 +54,12 @@ Furthermore - worth of note might be `%LS.WasLastSplitGold%` variable which indi
 This is run when you complete the split ahead of _**Personal Best**_ pace - worth of note, we use _**Personal Best**_ loosely in here, as what we compare against is defined under `Compare Against ->` context menu.
 
 As mentioned before there can be additional differentiation made based using `%LS.WasLastSplitGold%` variable to differentiate just Green split from Gold split. There is no variable for whatever whatever a time was lost or not. It will be added in the future depending on whatever this component is used.
+
+
+# OnRedSplit
+This is run when you complete the split behind the _**Personal Best**_ pace. Like mentioned before _**Personal Best**_ is used loosely in here.
+
+`%LS.WasLastSplitGold%` variable can be used as well to figure out whatever despite being behind the PB the player has finished the split with best split or not.
+
+# OnRunFinishedWithPB
+This event is identical to [OnGreenSplit](#OnGreenSplit).
