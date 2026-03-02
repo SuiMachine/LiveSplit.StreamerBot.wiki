@@ -5,7 +5,6 @@ There are multiple timer events available in the component that get sent to Stre
 * `OnResume`
 * `OnGameTimePaused` \*
 * `OnGameTimeResumedume` \*
-All the events have different structures being sent.
 
 # OnStart
 As the name implies this is run when you start a run. There is no useful data attached in a data node - it's just the event:
