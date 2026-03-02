@@ -1,4 +1,4 @@
-This action can have a huge amount of arguments depending on amount of splits used. On C# side it relies on `Event_SplitData` data type. It can work in 2 different modes - one where it provides fields that changed, other when all data is sent. Here is an example data that can be received:
+This action can have a huge amount of arguments depending on amount of splits used.
 
 ```json
 {
@@ -121,8 +121,6 @@ Which then gets flattened to following arguments, so they can be processed using
 |  `%LS.Splits[5].BestSegmentRealTimeSeconds%`        |  171,4810216                           |
 |  `%LS.Splits[5].BestSegmentRealTime%`               |  00:02:51.4810216                      |
 |  `%LS.SplitCount%`                                  |  6                                     |
-
-Caution: As stated earlier, this action may receive also only fields that changed. Keep that in mind. **"Changes only" is subject to change** as even though it reduces the amount of data that needs to be processed it adds a lot code complexity that is especially bad with sub-actions.
 
 # Example use case
 * Change channel game and title based on splits:
