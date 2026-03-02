@@ -30,57 +30,82 @@ This is run when the runner manually pauses the time. This does not include auto
 
 ```json 
 {
+  "CurrentGameTime": "00:00:05.7731109",
+  "CurrentRealTime": "00:00:06.5269164",
+  "CurrentLoadTime": "00:00:00.7538055",
   "EventType": "OnPause"
 }
 ```
+
+|  `Argument`                     |  Data                                  |
+|---------------------------------|----------------------------------------|
+|  `%LS.CurrentGameTimeSeconds%`  |  5.7731109                             |
+|  `%LS.CurrentGameTime%`         |  00:00:05.7731109                      |
+|  `%LS.CurrentRealTimeSeconds%`  |  6.5269164                             |
+|  `%LS.CurrentRealTime%`         |  00:00:06.5269164                      |
+|  `%LS.CurrentLoadTimeSeconds%`  |  0.7538055                             |
+|  `%LS.CurrentLoadTime%`         |  00:00:00.7538055                      |
+|  `%LS.EventType%`               |  OnPause                               |
 
 # OnResume
 This is run when the runner manually resumes the time.
 
 ```json 
 {
+  "CurrentGameTime": "00:00:05.7745742",
+  "CurrentRealTime": "00:00:06.5283802",
+  "CurrentLoadTime": "00:00:00.7538055",
   "EventType": "OnResume"
 }
 ```
 
+|  `Action`                       |  Data                                  |
+|---------------------------------|----------------------------------------|
+|  `%LS.CurrentGameTimeSeconds%`  |  5.7745742                             |
+|  `%LS.CurrentGameTime%`         |  00:00:05.7745742                      |
+|  `%LS.CurrentRealTimeSeconds%`  |  6.5283802                             |
+|  `%LS.CurrentRealTime%`         |  00:00:06.5283802                      |
+|  `%LS.CurrentLoadTimeSeconds%`  |  0.7538055                             |
+|  `%LS.CurrentLoadTime%`         |  00:00:00.7538055                      |
+|  `%LS.EventType%`               |  OnResume                              |
+
 # OnGameTimePaused
-This is run when autosplitter pauses the game timer. Unlike afforementioned events in the current section, this comes with some additional information:
+This is run when autosplitter pauses the game timer. Unlike aforementioned events in the current section, this comes with some additional information:
 ```json
 {
-  "CurrentGameTime": "00:00:01.7882321",
-  "CurrentRealTime": "00:00:02.5863479",
-  "CurrentLoadTime": "00:00:00.7682794",
+  "CurrentGameTime": "00:00:04.3593157",
+  "CurrentRealTime": "00:00:04.4663544",
+  "CurrentLoadTime": "00:00:00.0920012",
   "EventType": "OnGameTimePaused"
 }
 ```
-
-|  Argument                       |   Data                                 |
-|---------------------------------|----------------------------------------|
-|  `%LS.CurrentGameTimeSeconds%`  |  64.2598737                            |
-|  `%LS.CurrentGameTime%`         |  00:01:04.2598737                      |
-|  `%LS.CurrentRealTimeSeconds%`  |  65.726566                             |
-|  `%LS.CurrentRealTime%`         |  00:01:05.7265660                      |
-|  `%LS.CurrentLoadTime%`         |  00:00:01.4362966                      |
-|  `%LS.EventType%`               |  OnGameTimePaused                      |
+|  `Argument`                     |  Data              |
+|---------------------------------|--------------------|
+|  `%LS.EventType%`               |  OnGameTimePaused  |
+|  `%LS.CurrentGameTimeSeconds%`  |  4.3593157         |
+|  `%LS.CurrentGameTime%`         |  00:00:04.3593157  |
+|  `%LS.CurrentRealTimeSeconds%`  |  4.4663544         |
+|  `%LS.CurrentRealTime%`         |  00:00:04.4663544  |
+|  `%LS.CurrentLoadTimeSeconds%`  |  0.0920012         |
+|  `%LS.CurrentLoadTime%`         |  00:00:00.0920012  |
 
 # OnGameTimeResumed
 This is run when autosplitter unpauses / resumes the game timer. 
 ```json
 {
-  "CurrentGameTime": "00:00:01.8185681",
-  "CurrentRealTime": "00:00:03.2636041",
-  "CurrentLoadTime": "00:00:01.4450352",
+  "CurrentGameTime": "00:00:04.3906720",
+  "CurrentRealTime": "00:00:05.1444779",
+  "CurrentLoadTime": "00:00:00.7538055",
   "EventType": "OnGameTimeResumed"
 }
 ```
 
-| Argument                        | Data                                   |
+|  `Argument`                     |  Data                                  |
 |---------------------------------|----------------------------------------|
-|  `%LS.CurrentGameTimeSeconds%`  |  64.290879                             |
-|  `%LS.CurrentGameTime%`         |  00:01:04.2908790                      |
-|  `%LS.CurrentRealTimeSeconds%`  |  66.4325623                            |
-|  `%LS.CurrentRealTime%`         |  00:01:06.4325623                      |
-|  `%LS.CurrentLoadTime%`         |  00:00:02.1416824                      |
+|  `%LS.CurrentGameTimeSeconds%`  |  4.390672                              |
+|  `%LS.CurrentGameTime%`         |  00:00:04.3906720                      |
+|  `%LS.CurrentRealTimeSeconds%`  |  5.1444779                             |
+|  `%LS.CurrentRealTime%`         |  00:00:05.1444779                      |
+|  `%LS.CurrentLoadTimeSeconds%`  |  0.7538055                             |
+|  `%LS.CurrentLoadTime%`         |  00:00:00.7538055                      |
 |  `%LS.EventType%`               |  OnGameTimeResumed                     |
-
-* Bug CurrentLoadTime is missing conversion to seconds - this needs to be fixed.
