@@ -125,5 +125,5 @@ Which then gets flattened to following arguments, so they can be processed using
 Caution: As stated earlier, this action may receive also only fields that changed. Keep that in mind. **"Changes only" is subject to change** as even though it reduces the amount of data that needs to be processed it adds a lot code complexity that is especially bad with sub-actions.
 
 # Example use case
-* Change channel game based on splits:
-<img width="561" height="178" alt="obraz" src="https://github.com/user-attachments/assets/19716ac2-5732-4d13-857b-913bf026704f" />
+* Change channel game and title based on splits:
+<img width="663" height="199" alt="obraz" src="https://github.com/user-attachments/assets/a25dd265-fd2a-4e5c-9d0e-247da46853ec" />
