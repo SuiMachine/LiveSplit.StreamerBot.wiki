@@ -14,51 +14,53 @@ _\* - Undo can have certain arguments missing._
 Below is a simple request that StreamerBot receives - this request will be identical for all cases with the exception of event type.
 ```json
 {
-  "EventType": "OnGreenSplit"
-  "LastSplitTime": "00:00:00.9489494",
-  "LastSplitGameTime": "00:00:00.9489494",
-  "LastSplitRealTime": "00:00:00.9489494",
-  "SplitTimeDifference": "00:00:52.6424225",
+  "LastSplitTime": "00:00:07.2677735",
+  "LastSplitGameTime": "00:00:07.2677735",
+  "LastSplitRealTime": "00:00:08.0215790",
+  "SplitTimeDifference": "-00:00:46.3235984",
   "PreviousSplitName": "-Liberty Island",
   "CurrentSplitName": "-Unatco HQ",
   "CurrentSplitIndex": 1,
-  "WasLastSplitGold": true,
+  "SegmentResult": "BestSegment",
+  "EventType": "OnGreenSplit"
 }
 ```
 
-This gets converted in StreamerBot to following arguments:
-| Argument                            |  Data                                  |
+|  `Argument`                         |  Data          |
 |-------------------------------------|----------------------------------------|
-|  `%LS.EventType%`                   |  OnGreenSplit                          |
-|  `%LS.LastSplitTime%`               |  00:00:00.9489494                      |
-|  `%LS.LastSplitGameTimeSeconds%`    |  0.9489494                             |
-|  `%LS.LastSplitGameTime%`           |  00:00:00.9489494                      |
-|  `%LS.LastSplitRealTimeSeconds%`    |  0.9489494                             |
-|  `%LS.LastSplitRealTime%`           |  00:00:00.9489494                      |
-|  `%LS.SplitTimeDifferenceSeconds%`  |  52.6424225                            |
-|  `%LS.SplitTimeDifference%`         |  00:00:52.6424225                      |
+|  `%LS.LastSplitTime%`               |  00:00:07.2677735                      |
+|  `%LS.LastSplitGameTimeSeconds%`    |  7.2677735                             |
+|  `%LS.LastSplitGameTime%`           |  00:00:07.2677735                      |
+|  `%LS.LastSplitRealTimeSeconds%`    |  8.021579                              |
+|  `%LS.LastSplitRealTime%`           |  00:00:08.0215790                      |
+|  `%LS.SplitTimeDifferenceSeconds%`  |  -46.3235984                           |
+|  `%LS.SplitTimeDifference%`         |  -00:00:46.3235984                     |
 |  `%LS.PreviousSplitName%`           |  -Liberty Island                       |
 |  `%LS.CurrentSplitName%`            |  -Unatco HQ                            |
 |  `%LS.CurrentSplitIndex%`           |  1                                     |
-|  `%LS.WasLastSplitGold%`            |  True                                  |
+|  `%LS.SegmentResult%`               |  BestSegment                           |
+|  `%LS.EventType%`                   |  OnGreenSplit                          |
 
 To explain:
 
 <img width="286" height="519" alt="obraz" src="https://github.com/user-attachments/assets/08f4f4d3-ab7f-422f-a7e9-317948da84d8" />
 
-We'll receive results like this splitting on Liberty Island. Thus `%LS.PreviousSplitName%` contains the name of the split we have just finished, while `%LS.CurrentSplitName%` the name of the split we have just started. Not that `%LS.LastSplitTime%` uses a current comparison timer set in LiveSplit under `Compare Against ->` context menu.
+We'll receive results like this splitting on Liberty Island. Thus `%LS.PreviousSplitName%` contains the name of the split we have just finished, while `%LS.CurrentSplitName%` the name of the split we have just started. Note that `%LS.LastSplitTime%` uses a current comparison timer set in LiveSplit under `Compare Against ->` context menu.
 
-Furthermore - worth of note might be `%LS.WasLastSplitGold%` variable which indicates whatever or not the split we have just completed was a best segment or not.
+Furthermore - worth of note might be `%LS.SegmentResult%` variable which indicates how we completed the segment with 3 options possible:
+* `BestSegment` - also known as gold, where you've just managed to set a new best segment
+* `SavedTime` - where you've managed to save time on the split comparing to PB, but didn't beat best segment time
+* `LostTime` - where you've managed to loose time on the split comparing to PB
 
 # OnGreenSplit
 This is run when you complete the split ahead of _**Personal Best**_ pace - worth of note, we use _**Personal Best**_ loosely in here, as what we compare against is defined under `Compare Against ->` context menu.
 
-As mentioned before there can be additional differentiation made based using `%LS.WasLastSplitGold%` variable to differentiate just Green split from Gold split. There is no variable for whatever whatever a time was lost or not. It will be added in the future depending on whatever this component is used.
+As mentioned before there can be additional differentiation made based using `%LS.SegmentResult%` variable to differentiate between Gold, saturated green (saved time) and desaturated green (lost time).
 
 # OnRedSplit
-This is run when you complete the split behind the _**Personal Best**_ pace. Like mentioned before _**Personal Best**_ is used loosely in here.
+This is executed when you complete the split behind the _**Personal Best**_ pace. Like mentioned before _**Personal Best**_ is used loosely in here.
 
-`%LS.WasLastSplitGold%` variable can be used as well to figure out whatever despite being behind the PB the player has finished the split with best split or not.
+`%LS.SegmentResult%` variable can be used as well to figure out whatever between setting a new gold split, saving time (despite being PB pace) or loosing time.
 
 # OnRunFinishedWithPB
 This event is identical to [OnGreenSplit](#OnGreenSplit), but used when completing the run.
@@ -67,7 +69,7 @@ This event is identical to [OnGreenSplit](#OnGreenSplit), but used when completi
 This event is identical to [OnRedSplit](#OnRedSplit), but used when completing the run.
 
 # OnSkipSplit
-This event is used when the player skips a split. `%LS.WasLastSplitGold%` is always false in here.
+This event is used when the player skips a split. `%LS.SegmentResult%` is not available in here.
 
 # OnUndoSplit
-This event is used when the player undoes a split. `%LS.WasLastSplitGold%` is always false in here.
+This event is used when the player undoes a split. `%LS.SegmentResult%` is not available in here.
