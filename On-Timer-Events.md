@@ -69,7 +69,7 @@ This is run when the runner manually resumes the time.
 |  `%LS.CurrentLoadTime%`         |  00:00:00.7538055                      |
 |  `%LS.EventType%`               |  OnResume                              |
 
-# OnGameTimePaused
+# OnLostPBPace
 ```json
 {
   "CurrentSplitIndex": 0,
