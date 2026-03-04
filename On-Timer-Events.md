@@ -3,6 +3,7 @@ There are multiple timer events available in the component that get sent to Stre
 * `OnReset`
 * `OnPause`
 * `OnResume`
+* `OnLostPBPace`
 * `OnGameTimePaused` \*
 * `OnGameTimeResumedume` \*
 
@@ -67,6 +68,27 @@ This is run when the runner manually resumes the time.
 |  `%LS.CurrentLoadTimeSeconds%`  |  0.7538055                             |
 |  `%LS.CurrentLoadTime%`         |  00:00:00.7538055                      |
 |  `%LS.EventType%`               |  OnResume                              |
+
+# OnGameTimePaused
+```json
+{
+  "CurrentSplitIndex": 0,
+  "CurrentSplitName": "-Liberty Island",
+  "WasLastSplitBehindPB": false,
+  "GameName": "Deus Ex",
+  "Category": "any%",
+  "EventType": "OnLostPBPace"
+}
+```
+
+| Argument                      | Data                                   |
+|-------------------------------|----------------------------------------|
+| `%LS.CurrentSplitIndex%`      | 0                                      |
+| `%LS.CurrentSplitName%`       | -Liberty Island                        |
+| `%LS.WasLastSplitBehindPB%`   | False                                  |
+| `%LS.GameName%`               | Deus Ex                                |
+| `%LS.Category%`               | any%                                   |
+| `%LS.EventType%`              | OnLostPBPace                           |
 
 # OnGameTimePaused
 This is run when autosplitter pauses the game timer. Unlike aforementioned events in the current section, this comes with some additional information:
