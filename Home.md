@@ -7,7 +7,7 @@ U0JBRR+LCAAAAAAABADtXelPW0uy/z7S/A9+SCPNSNOZ3pf5FkgChFzuZTPEL6NRr8aX4+X52CTc0fzv
 
 This should import the following events:
 
-<img width="896" height="479" alt="StreamerBot_Actions" src="https://github.com/user-attachments/assets/fae8439b-a638-42fa-9908-5235a3bb484c" />
+<img width="657" height="499" alt="obraz" src="https://github.com/user-attachments/assets/f0be50d7-ded7-452b-b9b7-9af6eea1afee" />
 
 Check out other sections for information on what fields are available.
 
