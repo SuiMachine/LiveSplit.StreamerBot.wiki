@@ -62,17 +62,20 @@ Results in the following arguments:
 The exception to above is MetaData variables, the following part has been abbreviated:
 | Argument                                           | Data                                               |
 |----------------------------------------------------|----------------------------------------------------|
-| (...)                                              | (...)                                              |
+| (...            )                                  | (...)                                              |
 | `%LS.SplitCount%`                                  | 53                                                 |
 | `%LS.GameName%`                                    | Deus Ex                                            |
-| `%LS.Category%`                                    | any%                                               |
+| `%LS.Category%`                                    | Any%                                               |
+| `%LS.SubCategory.Subcategories%`                   | User.ini edits                                     |
 | `%LS.Platform%`                                    | PC                                                 |
 | `%LS.UsesEmulator%`                                | False                                              |
-| `%LS.SplitPath%`                                   | F:\OneDrive\Dokumenty\Stream\splits\dx\DX_any%.lss |
-| `%LS.Variables.Difficulty%`                        | Realistic                                          |
+| `%LS.Variables.Difficulty%`                        | Easy                                               |
 | `%LS.Variables.Timing_Method%`                     | New load remover (UnrealLoads)                     |
 | `%LS.Variables.Spam_inputs%`                       | Physical                                           |
+| `%LS.SplitPath%`                                   | F:\OneDrive\Dokumenty\Stream\splits\dx\DX_any%.lss |
+| `%LS.URL_Leaderboard%`                             | https://www.speedrun.com/dx#Any                    |
 | `%LS.EventType%`                                   | OnSplitsUpdated                                    |
 
 As you can see from above, Variables (specified in other section when editing the split that are tied to Speedrun.com) have a following naming convention:
-`%LS.Variables.<Name of variable with underscore instead of spaces>%`
+* `%LS.SubCategory.<Name of variable with underscore instead of spaces>%`
+* `%LS.Variables.<Name of variable with underscore instead of spaces>%`
