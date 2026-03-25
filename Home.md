@@ -58,3 +58,21 @@ Results in the following arguments:
 |  `%LS.Splits[1].BestSegmentRealTimeSeconds%`        |  446,4278923                           |
 |  `%LS.Splits[1].BestSegmentRealTime%`               |  00:07:26.4278923                      |
 |  `%LS.SplitCount%`                                  |  2                                     |
+
+The exception to above is MetaData variables, the following part has been abbreviated:
+| Argument                                           | Data                                               |
+|----------------------------------------------------|----------------------------------------------------|
+| (...)                                              | (...)                                              |
+| `%LS.SplitCount%`                                  | 53                                                 |
+| `%LS.GameName%`                                    | Deus Ex                                            |
+| `%LS.Category%`                                    | any%                                               |
+| `%LS.Platform%`                                    | PC                                                 |
+| `%LS.UsesEmulator%`                                | False                                              |
+| `%LS.SplitPath%`                                   | F:\OneDrive\Dokumenty\Stream\splits\dx\DX_any%.lss |
+| `%LS.Variables.Difficulty%`                        | Realistic                                          |
+| `%LS.Variables.Timing_Method%`                     | New load remover (UnrealLoads)                     |
+| `%LS.Variables.Spam_inputs%`                       | Physical                                           |
+| `%LS.EventType%`                                   | OnSplitsUpdated                                    |
+
+As you can see from above, Variables (specified in other section when editing the split that are tied to Speedrun.com) have a following naming convention:
+`%LS.Variables.<Name of variable with underscore instead of spaces>%`
