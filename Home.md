@@ -62,7 +62,7 @@ Results in the following arguments:
 The exception to above is MetaData variables, the following part has been abbreviated:
 | Argument                                           | Data                                               |
 |----------------------------------------------------|----------------------------------------------------|
-| (...            )                                  | (...)                                              |
+| (...)                                              | (...)                                              |
 | `%LS.SplitCount%`                                  | 53                                                 |
 | `%LS.GameName%`                                    | Deus Ex                                            |
 | `%LS.Category%`                                    | Any%                                               |
