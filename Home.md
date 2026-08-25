@@ -89,4 +89,4 @@ It is possible for LiveSplit to respond to a request. This feature is a bit expe
 * `SkipSplit` - Skips the split
 * `UndoSplit` - Undoes the split
 * `Split` - Splits
-* `RequestData` - Requests data update from LiveSplit - this should respond with [Response - CurrentRun](CurrentRun) object.
+* `RequestData` - Requests data update from LiveSplit - this should respond with [CurrentRun](Response - CurrentRun) object.
