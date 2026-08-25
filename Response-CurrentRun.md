@@ -101,7 +101,7 @@ This action can have a huge amount of arguments depending on amount of splits us
 ```
 
 ## Running / Ended / Paused
-```
+```json
 {
   "Phase": "Running",
   "AutosplitterPresent": false,
