@@ -79,3 +79,14 @@ The exception to above is MetaData variables, the following part has been abbrev
 As you can see from above, Variables (specified in other section when editing the split that are tied to Speedrun.com) have a following naming convention:
 * `%LS.SubCategory.<Name of variable with underscore instead of spaces>%`
 * `%LS.Variables.<Name of variable with underscore instead of spaces>%`
+
+# Requests
+It is possible for LiveSplit to respond to a request. This feature is a bit experimental as of now. It responds to WebSocket with following content:
+* `StartTimer` - Starts the timer
+* `PauseTimer` - Pauses the timer
+* `UnpauseTimer` - Unpauses the timer
+* `ResetTimer` - Resets the timer
+* `SkipSplit` - Skips the split
+* `UndoSplit` - Undoes the split
+* `Split` - Splits
+* `RequestData` - Requests data update from LiveSplit - this should respond with CurrentRun object.
